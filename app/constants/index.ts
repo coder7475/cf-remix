@@ -1,6 +1,7 @@
 import { Project, ProjectStatus } from "~/types";
 
 export const projects: Project[] = [
+  /*
   {
     status: ProjectStatus.InProgress,
     title: "E-commerce Microservice Architecture",
@@ -22,6 +23,7 @@ export const projects: Project[] = [
     liveUrl: "",
     githubUrl: "https://github.com/coder7475/ecommerce_microservices",
   },
+  */
   {
     status: ProjectStatus.Finished,
     title: "School Management APIs",
