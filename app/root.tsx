@@ -1,3 +1,4 @@
+import { captureRemixErrorBoundaryError, withSentry } from "@sentry/remix";
 import type { MetaFunction, LinksFunction, LoaderFunctionArgs } from "@remix-run/cloudflare";
 import { json } from "@remix-run/cloudflare";
 
@@ -293,4 +294,4 @@ function captureRemixErrorBoundaryError(error: unknown) {
   console.error("Application error captured by boundary:", error);
 }
 
-export default App;
+export default withSentry(App);
