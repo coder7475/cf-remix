@@ -3,23 +3,26 @@ import { RemixBrowser, useLocation, useMatches } from "@remix-run/react";
 import { startTransition, StrictMode, useEffect } from "react";
 import { hydrateRoot } from "react-dom/client";
 
-init({
-    dsn: "https://7885edbb91163e5b98483a08bdbacafb@o4510522591346688.ingest.us.sentry.io/4510522596196352",
+const sentryDsn = window.ENV?.SENTRY_DSN;
+
+if (sentryDsn) {
+  init({
+    dsn: sentryDsn,
+    environment: window.ENV?.ENVIRONMENT || "development",
     tracesSampleRate: 1,
-
-    integrations: [browserTracingIntegration({
-      useEffect,
-      useLocation,
-      useMatches
-    }), replayIntegration({
+    integrations: [
+      browserTracingIntegration({
+        useEffect,
+        useLocation,
+        useMatches,
+      }),
+      replayIntegration({
         maskAllText: true,
-        blockAllMedia: true
-    })],
-
+        blockAllMedia: true,
+      }),
+    ],
     replaysSessionSampleRate: 0.1,
     replaysOnErrorSampleRate: 1,
-    // Turns off collection of data that could identify users. Adjust per category:
-    // https://docs.sentry.io/platforms/javascript/configuration/options/#dataCollection
     dataCollection: {
       userInfo: false,
       graphQL: { document: false, variables: false },
@@ -31,7 +34,8 @@ init({
       cookies: { deny: ["forwarded", "-ip", "remote-", "via", "-user"] },
       urlQueryParams: { deny: ["forwarded", "-ip", "remote-", "via", "-user"] },
     },
-})
+  });
+}
 
 startTransition(() => {
   hydrateRoot(

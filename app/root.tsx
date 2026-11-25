@@ -27,6 +27,7 @@ declare global {
       ENVIRONMENT: string;
       SITE_URL: string;
       CONTACT_EMAIL: string;
+      SENTRY_DSN?: string;
     };
   }
 }
@@ -289,9 +290,5 @@ export const ErrorBoundary = () => {
     </div>
   );
 };
-
-function captureRemixErrorBoundaryError(error: unknown) {
-  console.error("Application error captured by boundary:", error);
-}
 
 export default withSentry(App);

@@ -1,3 +1,4 @@
+import { sentryPagesPlugin } from "@sentry/cloudflare";
 import { createPagesFunctionHandler } from "@remix-run/cloudflare-pages";
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -5,4 +6,23 @@ import { createPagesFunctionHandler } from "@remix-run/cloudflare-pages";
 // eslint-disable-next-line import/no-unresolved
 import * as build from "../build/server";
 
-export const onRequest = createPagesFunctionHandler({ build });
+export const onRequest = [
+  sentryPagesPlugin<Env>((context) => ({
+    dsn: context.env.SENTRY_DSN || undefined,
+    enabled: Boolean(context.env.SENTRY_DSN),
+    environment: context.env.ENVIRONMENT || "development",
+    tracesSampleRate: 1,
+    dataCollection: {
+      userInfo: false,
+      graphQL: { document: false, variables: false },
+      genAI: { inputs: false, outputs: false },
+      databaseQueryData: false,
+      queues: false,
+      httpBodies: [],
+      httpHeaders: { deny: ["forwarded", "-ip", "remote-", "via", "-user"] },
+      cookies: { deny: ["forwarded", "-ip", "remote-", "via", "-user"] },
+      urlQueryParams: { deny: ["forwarded", "-ip", "remote-", "via", "-user"] },
+    },
+  })),
+  createPagesFunctionHandler({ build }),
+];

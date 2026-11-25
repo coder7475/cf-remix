@@ -4,6 +4,7 @@ export interface AppEnv {
   ENVIRONMENT: "development" | "preview" | "production";
   SITE_URL: string;
   CONTACT_EMAIL: string;
+  SENTRY_DSN?: string;
   RESEND_API_KEY?: string;
   isProduction: boolean;
   isDevelopment: boolean;
@@ -39,12 +40,14 @@ export function getAppEnv(context?: AppLoadContext): AppEnv {
     (isProduction ? DEFAULT_PROD_SITE_URL : DEFAULT_DEV_SITE_URL);
 
   const contactEmail = cloudflareEnv?.CONTACT_EMAIL || DEFAULT_CONTACT_EMAIL;
+  const sentryDsn = cloudflareEnv?.SENTRY_DSN || undefined;
   const resendApiKey = cloudflareEnv?.RESEND_API_KEY;
 
   return {
     ENVIRONMENT: environment,
     SITE_URL: siteUrl,
     CONTACT_EMAIL: contactEmail,
+    SENTRY_DSN: sentryDsn,
     RESEND_API_KEY: resendApiKey,
     isProduction,
     isDevelopment,
@@ -57,5 +60,6 @@ export function getPublicEnv(env: AppEnv) {
     ENVIRONMENT: env.ENVIRONMENT,
     SITE_URL: env.SITE_URL,
     CONTACT_EMAIL: env.CONTACT_EMAIL,
+    SENTRY_DSN: env.SENTRY_DSN,
   };
 }

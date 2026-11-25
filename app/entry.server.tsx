@@ -1,12 +1,10 @@
-import * as Sentry from "@sentry/remix";
+import { sentryHandleError } from "@sentry/remix/cloudflare";
 import type { EntryContext } from "@remix-run/cloudflare";
 import { RemixServer } from "@remix-run/react";
 import { isbot } from "isbot";
 import { renderToReadableStream } from "react-dom/server";
 
-export const handleError = Sentry.wrapHandleErrorWithSentry((error, { request }) => {
-  // Custom handleError implementation
-});
+export const handleError = sentryHandleError;
 
 const ABORT_DELAY = 5000;
 
