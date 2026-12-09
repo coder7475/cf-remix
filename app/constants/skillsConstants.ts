@@ -38,6 +38,7 @@ export const categories: SkillCategory[] = [
       { name: "TypeScript", icon: Braces, category: "Languages" },
       { name: "JavaScript", icon: Terminal, category: "Languages" },
       { name: "Python", icon: Cpu, category: "Languages" },
+      { name: "Rust", icon: Cpu, category: "Languages" },
       { name: "SQL", icon: Database, category: "Languages" },
       { name: "HTML5 / CSS3", icon: Palette, category: "Languages" },
     ],
@@ -51,6 +52,7 @@ export const categories: SkillCategory[] = [
       { name: "FastAPI", icon: Zap, category: "Backend" },
       { name: "REST & GraphQL", icon: Network, category: "Backend" },
       { name: "Hono", icon: Flame, category: "Backend" },
+      { name: "Axum", icon: Flame, category: "Backend" },
     ],
   },
   {

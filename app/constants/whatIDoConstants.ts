@@ -13,9 +13,9 @@ export const whatIDoCards: WhatIDoCard[] = [
     id: "backend",
     title: "Backend Engineering & Architecture",
     description:
-      "High-throughput REST and GraphQL APIs, PostgreSQL schema design, Redis caching, and resilient architectures with zero data loss.",
+      "High-throughput REST and GraphQL APIs in Node.js, Rust (Axum), and FastAPI, PostgreSQL schema design, Redis caching, and resilient architectures with zero data loss.",
     icon: Server,
-    skills: ["Node.js", "NestJS", "PostgreSQL", "Redis", "FastAPI", "TypeScript"],
+    skills: ["Node.js", "Rust", "Axum", "NestJS", "PostgreSQL", "Redis", "FastAPI", "TypeScript"],
   },
   {
     id: "frontend",

@@ -319,4 +319,37 @@ export const projects: Project[] = [
     liveUrl: "",
     githubUrl: "https://github.com/coder7475/GlocoseTracker",
   },
+  {
+    status: ProjectStatus.Finished,
+    title: "Axum API Template",
+    description:
+      "Production-ready Axum API template in Rust with structured routing, middleware, and configuration for scalable backend services.",
+    category: "backend",
+    technologies: ["Rust", "Axum", "Tokio"],
+    image: "",
+    liveUrl: "",
+    githubUrl: "https://github.com/coder7475/axum-api-template",
+  },
+  {
+    status: ProjectStatus.Finished,
+    title: "Sports Backend",
+    description:
+      "Backend service for sports data management built with Rust and Axum.",
+    category: "backend",
+    technologies: ["Rust", "Axum"],
+    image: "",
+    liveUrl: "",
+    githubUrl: "https://github.com/coder7475/sports-backend",
+  },
+  {
+    status: ProjectStatus.Finished,
+    title: "Dynamic PDF Scraping",
+    description:
+      "Dynamic PDF scraping tool for extracting structured data from PDF documents.",
+    category: "backend",
+    technologies: ["Python"],
+    image: "",
+    liveUrl: "",
+    githubUrl: "https://github.com/coder7475/dynamic_pdf_scraping",
+  },
 ];

@@ -5,7 +5,7 @@ import { Globe, MapPin, Sparkles, UserCheck } from "lucide-react";
 const quickHighlights = [
   { label: "Location", val: "Dhaka, Bangladesh (Remote Worldwide)", icon: MapPin },
   { label: "Experience", val: "2+ Years in Production Environments", icon: UserCheck },
-  { label: "Primary Stack", val: "TypeScript, Node.js, PostgreSQL, React, Next.js", icon: Sparkles },
+  { label: "Primary Stack", val: "TypeScript, Rust, Node.js, PostgreSQL, React, Next.js", icon: Sparkles },
   { label: "Current Role", val: "Software Engineer at Elementix", icon: Globe },
 ];
 
@@ -79,7 +79,7 @@ export const AboutMe = ({ asPage = false }: AboutMeProps) => {
                 Assalamu Alaikum! I&apos;m <span className="text-foreground font-semibold">Robiul Hossain</span>, a software engineer partnering with teams to turn product visions into fast, dependable production systems.
               </p>
               <p>
-                My foundation is solid backend engineering: clean PostgreSQL schemas, high-throughput Node.js &amp; NestJS services, and rock-solid data integrity. Across the full cycle, I pair robust APIs with polished React and React Native apps, CI/CD pipelines, automated testing, and spec-driven AI agent workflows to ship real business value.
+                My foundation is solid backend engineering: clean PostgreSQL schemas, high-throughput services in TypeScript, Python, and Rust, and rock-solid data integrity. I extend that into DevOps with Docker, CI/CD pipelines, and zero-downtime releases on AWS and Cloudflare, and into frontend engineering with polished React, Next.js, and React Native apps. Across the full cycle I ship robust APIs, automated testing, spec-driven development, and AI engineering with LLM integrations and RAG pipelines to deliver real business value.
               </p>
             </div>
 
