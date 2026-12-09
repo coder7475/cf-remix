@@ -157,7 +157,7 @@ export const projects: Project[] = [
       "Turborepo",
     ],
     image: "",
-    liveUrl: "https://ride.robiulhossain.com",
+    liveUrl: "",
     githubUrl: "https://github.com/coder7475/ride-booking-system",
   },
   {
@@ -334,9 +334,9 @@ export const projects: Project[] = [
     status: ProjectStatus.Finished,
     title: "Sports Backend",
     description:
-      "Backend service for sports data management built with Rust and Axum.",
+      "Backend service for sports data management built with Node.js, TypeScript, and Express.",
     category: "backend",
-    technologies: ["Rust", "Axum"],
+    technologies: ["Node.js", "TypeScript", "Express"],
     image: "",
     liveUrl: "",
     githubUrl: "https://github.com/coder7475/sports-backend",
