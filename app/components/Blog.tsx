@@ -51,7 +51,7 @@ export const Blog = ({ initialPosts, error: initialError }: BlogProps) => {
       setError(undefined);
       try {
         const res = await fetch(
-          "https://dev.to/api/articles?username=coder7475&per_page=30",
+          "https://dev.to/api/articles?username=coder7475&per_page=12",
           {
             signal: controller.signal,
             headers: {
@@ -293,7 +293,8 @@ export const Blog = ({ initialPosts, error: initialError }: BlogProps) => {
                       src={featuredPost.cover_image}
                       alt={featuredPost.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
+                      loading="eager"
+                      decoding="async"
                     />
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center p-8 bg-gradient-to-br from-primary/10 via-secondary to-background border-b lg:border-b-0 lg:border-r border-border/60">
