@@ -59,7 +59,7 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Inter var', 'sans-serif'],
+        sans: ['Inter', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
         display: ['Space Grotesk', 'sans-serif'],
       },
